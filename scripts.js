@@ -1,46 +1,36 @@
-let cargo = Number(prompt("Digite o código do cargo (1 a 5):"));
-let horas = Number(prompt("Digite a quantidade de horas trabalhadas:"));
+let codigo = prompt("Digite o código do plano (B, P ou E):").toUpperCase();
+let meses = Number(prompt("Digite a quantidade de meses:"));
 
-let valorHora;
-let nomeCargo;
+let plano;
+let mensalidade;
 
-switch (cargo) {
-    case 1:
-        nomeCargo = "Programador Júnior";
-        valorHora = 35;
+switch (codigo) {
+    case "B":
+        plano = "Básico";
+        mensalidade = 39.90;
         break;
 
-    case 2:
-        nomeCargo = "Programador Pleno";
-        valorHora = 55;
+    case "P":
+        plano = "Profissional";
+        mensalidade = 69.90;
         break;
 
-    case 3:
-        nomeCargo = "Programador Sênior";
-        valorHora = 80;
-        break;
-
-    case 4:
-        nomeCargo = "Analista de Sistemas";
-        valorHora = 95;
-        break;
-
-    case 5:
-        nomeCargo = "Arquiteto de Software";
-        valorHora = 130;
+    case "E":
+        plano = "Empresarial";
+        mensalidade = 119.90;
         break;
 
     default:
-        alert("Cargo inválido!");
+        alert("Plano inválido!");
 }
 
-if (valorHora) {
-    let salario = horas * valorHora;
+if (mensalidade) {
+    let total = mensalidade * meses;
 
     alert(
-        "Cargo: " + nomeCargo +
-        "\nHoras trabalhadas: " + horas +
-        "\nValor por hora: R$ " + valorHora.toFixed(2) +
-        "\nSalário bruto: R$ " + salario.toFixed(2)
+        "Plano: " + plano +
+        "\nMensalidade: R$ " + mensalidade.toFixed(2) +
+        "\nMeses: " + meses +
+        "\nTotal: R$ " + total.toFixed(2)
     );
 }
