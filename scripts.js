@@ -1,39 +1,46 @@
-let opcao = Number(prompt("Escolha a média:\n1 - 2 notas\n2 - 3 notas\n3 - 4 notas"));
+let cargo = Number(prompt("Digite o código do cargo (1 a 5):"));
+let horas = Number(prompt("Digite a quantidade de horas trabalhadas:"));
 
-let nota1, nota2, nota3, nota4, media;
+let valorHora;
+let nomeCargo;
 
-switch (opcao) {
-
+switch (cargo) {
     case 1:
-        nota1 = Number(prompt("Digite a primeira nota:"));
-        nota2 = Number(prompt("Digite a segunda nota:"));
-
-        media = (nota1 + nota2) / 2;
-
-        alert("Tipo de média: 2 notas\nNotas: " + nota1 + " e " + nota2 + "\nMédia: " + media.toFixed(2));
+        nomeCargo = "Programador Júnior";
+        valorHora = 35;
         break;
 
     case 2:
-        nota1 = Number(prompt("Digite a primeira nota:"));
-        nota2 = Number(prompt("Digite a segunda nota:"));
-        nota3 = Number(prompt("Digite a terceira nota:"));
-
-        media = (nota1 + nota2 + nota3) / 3;
-
-        alert("Tipo de média: 3 notas\nNotas: " + nota1 + ", " + nota2 + ", " + nota3 + "\nMédia: " + media.toFixed(2));
+        nomeCargo = "Programador Pleno";
+        valorHora = 55;
         break;
 
     case 3:
-        nota1 = Number(prompt("Digite a primeira nota:"));
-        nota2 = Number(prompt("Digite a segunda nota:"));
-        nota3 = Number(prompt("Digite a terceira nota:"));
-        nota4 = Number(prompt("Digite a quarta nota:"));
+        nomeCargo = "Programador Sênior";
+        valorHora = 80;
+        break;
 
-        media = (nota1 + nota2 + nota3 + nota4) / 4;
+    case 4:
+        nomeCargo = "Analista de Sistemas";
+        valorHora = 95;
+        break;
 
-        alert("Tipo de média: 4 notas\nNotas: " + nota1 + ", " + nota2 + ", " + nota3 + ", " + nota4 + "\nMédia: " + media.toFixed(2));
+    case 5:
+        nomeCargo = "Arquiteto de Software";
+        valorHora = 130;
         break;
 
     default:
-        alert("Opção de cálculo inválida.");
+        alert("Cargo inválido!");
+}
+
+if (valorHora) {
+    let salario = horas * valorHora;
+
+    alert(
+        "Cargo: " + nomeCargo +
+        "\nHoras trabalhadas: " + horas +
+        "\nValor por hora: R$ " + valorHora.toFixed(2) +
+        "\nSalário bruto: R$ " + salario.toFixed(2)
+    );
 }
